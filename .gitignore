@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+govenv/
+venv/
+.venv/
+
+# Secrets
+.env
+.env.*
+
+# Temporary tests
+Backend/test_db.py
+Backend/test_password.py
+
+# React
+node_modules/
+dist/

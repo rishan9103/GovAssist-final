@@ -1,12 +1,18 @@
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI
 from pydantic import BaseModel
+from app.database import engine, Base
+from app.api.v1.users import router as users_router
 
 app = FastAPI(
     title="GovAssist API",
     description="Government Service AI Assistant",
     version="1.0.0"
 )
+
+Base.metadata.create_all(bind=engine)
+
+app.include_router(users_router)
 
 app.add_middleware(
     CORSMiddleware,
