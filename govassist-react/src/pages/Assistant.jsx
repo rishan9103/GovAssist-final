@@ -1,6 +1,7 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { getCurrentUser } from '../services/auth'
 
 function Assistant() {
   const [input, setInput] = useState('')
@@ -39,6 +40,14 @@ function Assistant() {
     }
   ]
 
+  const [user, setUser] = useState(null);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    getCurrentUser()
+      .then(data => setUser(data))
+      .catch(err => setError(err.message));
+  }, []);
   
   async function handleSend(e) {
     e.preventDefault()
@@ -151,6 +160,17 @@ function Assistant() {
               <span className="welcome-eyebrow">
                YOUR DIGITAL GOVERNMENT GUIDE
               </span>
+
+              {/* User welcome message */}
+              {user && (
+                <p className="user-welcome">
+                  Welcome, {user.full_name}
+                </p>
+              )}
+
+              {error && (
+                <p className="user-error">{error}</p>
+              )}
 
               <h1>
                 How can we
